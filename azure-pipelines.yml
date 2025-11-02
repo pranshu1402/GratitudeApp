@@ -1,0 +1,26 @@
+# Node.js with React
+# Build a Node.js project that uses React.
+# Add steps that analyze code, save build artifacts, deploy, and more:
+# https://docs.microsoft.com/azure/devops/pipelines/languages/javascript
+
+trigger:
+- main2
+
+pool:
+  name: Default
+
+steps:
+  - task: DockerCompose@1
+    displayName: 'Build services'
+    inputs:
+      containerregistrytype: 'Other'
+      dockerComposeFile: 'docker-compose.yml'
+      action: 'Build services'
+  - task: DockerCompose@1
+    displayName: 'Run Docker Compose'
+    inputs:
+      containerregistrytype: 'Other'
+      dockerComposeFile: 'docker-compose.yml'
+      action: 'Run a Docker Compose command'
+      dockerComposeCommand: 'docker-compose up'
+      arguments: '-d'
